@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Jouez au Morpion, au Puissance 4 et au Memory à deux, en local.">
+  <meta name="description" content="Jouez au Morpion, Puissance 4, Memory (2 joueurs ou vs Bot), Démineur, Snake et Motus Tech.">
   <title>Julien | Mini-jeux</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <script>if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";</script>
 </head>
 <body>
   <header class="entete">
@@ -17,19 +19,23 @@
       <a href="portfolio.html">Portfolio</a>
       <!-- <a href="page.html">Expérience</a> -->
       <a href="jeux.html" aria-current="page">Jeux</a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Basculer entre le mode sombre et le mode jour" aria-pressed="false">☀ Jour</button>
     </nav>
   </header>
 
   <main>
-    <h1>Jeux en local</h1>
+    <h1>Mini-jeux</h1>
     <p class="intro jeux-intro">
-      Trois classiques à partager sur le même écran : choisissez votre jeu et jouez à tour de rôle.
+      Classiques à deux sur le même écran ou contre un bot, plus trois jeux solo.
     </p>
 
     <div class="jeux-selecteur" role="group" aria-label="Choisir un jeu">
       <button type="button" data-jeu-select="morpion" aria-pressed="true">Morpion</button>
       <button type="button" data-jeu-select="puissance4" aria-pressed="false">Puissance 4</button>
       <button type="button" data-jeu-select="memory" aria-pressed="false">Memory</button>
+      <button type="button" data-jeu-select="demineur" aria-pressed="false">Démineur</button>
+      <button type="button" data-jeu-select="snake" aria-pressed="false">Snake</button>
+      <button type="button" data-jeu-select="motus" aria-pressed="false">Motus Tech</button>
     </div>
 
     <section
@@ -43,9 +49,15 @@
             <h2 id="titre-morpion">Morpion</h2>
             <p class="jeu-instructions">Alignez trois symboles pour gagner.</p>
           </div>
-          <p class="jeu-statut" data-morpion-statut data-joueur="1" aria-live="polite">
-            Tour du joueur 1 — X
-          </p>
+          <div class="jeu-entete-droite">
+            <div class="jeu-mode" role="group" aria-label="Mode du Morpion">
+              <button type="button" data-morpion-mode="2p" aria-pressed="true">2 joueurs</button>
+              <button type="button" data-morpion-mode="bot" aria-pressed="false">vs Bot</button>
+            </div>
+            <p class="jeu-statut" data-morpion-statut data-joueur="1" aria-live="polite">
+              Tour du joueur 1 — X
+            </p>
+          </div>
         </div>
 
         <div class="morpion-grille" role="group" aria-label="Grille du Morpion">
@@ -61,7 +73,7 @@
         </div>
 
         <div class="jeu-actions">
-          <span class="jeu-legende">Joueur 1 : X · Joueur 2 : O</span>
+          <span class="jeu-legende" data-morpion-legende>Joueur 1 : X · Joueur 2 : O</span>
           <button class="jeu-rejouer" type="button" data-morpion-rejouer>Rejouer</button>
         </div>
       </div>
@@ -79,9 +91,15 @@
             <h2 id="titre-puissance4">Puissance 4</h2>
             <p class="jeu-instructions">Alignez quatre pions dans une colonne, une ligne ou une diagonale.</p>
           </div>
-          <p class="jeu-statut" data-puissance-statut data-joueur="1" aria-live="polite">
-            Tour du joueur 1 — vert
-          </p>
+          <div class="jeu-entete-droite">
+            <div class="jeu-mode" role="group" aria-label="Mode du Puissance 4">
+              <button type="button" data-puissance-mode="2p" aria-pressed="true">2 joueurs</button>
+              <button type="button" data-puissance-mode="bot" aria-pressed="false">vs Bot</button>
+            </div>
+            <p class="jeu-statut" data-puissance-statut data-joueur="1" aria-live="polite">
+              Tour du joueur 1 — vert
+            </p>
+          </div>
         </div>
 
         <div
@@ -92,7 +110,7 @@
         ></div>
 
         <div class="jeu-actions">
-          <span class="jeu-legende">Joueur 1 : vert · Joueur 2 : blanc</span>
+          <span class="jeu-legende" data-puissance-legende>Joueur 1 : vert · Joueur 2 : contraste</span>
           <button class="jeu-rejouer" type="button" data-puissance-rejouer>Rejouer</button>
         </div>
       </div>
@@ -110,9 +128,15 @@
             <h2 id="titre-memory">Memory</h2>
             <p class="jeu-instructions">Retournez deux cartes identiques pour marquer un point et rejouer.</p>
           </div>
-          <p class="jeu-statut" data-memory-statut data-joueur="1" aria-live="polite">
-            Tour du joueur 1 — J1 : 0 · J2 : 0
-          </p>
+          <div class="jeu-entete-droite">
+            <div class="jeu-mode" role="group" aria-label="Mode du Memory">
+              <button type="button" data-memory-mode="2p" aria-pressed="true">2 joueurs</button>
+              <button type="button" data-memory-mode="bot" aria-pressed="false">vs Bot</button>
+            </div>
+            <p class="jeu-statut" data-memory-statut data-joueur="1" aria-live="polite">
+              Tour du joueur 1 — J1 : 0 · J2 : 0
+            </p>
+          </div>
         </div>
 
         <div
@@ -123,8 +147,118 @@
         ></div>
 
         <div class="jeu-actions">
-          <span class="jeu-legende" data-memory-score>Joueur 1 (vert) : 0 · Joueur 2 (blanc) : 0</span>
+          <span class="jeu-legende" data-memory-score>Joueur 1 : 0 · Joueur 2 : 0</span>
           <button class="jeu-rejouer" type="button" data-memory-rejouer>Rejouer</button>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="jeu-panneau"
+      data-jeu-panel="demineur"
+      aria-labelledby="titre-demineur"
+      hidden
+    >
+      <div class="jeu-carte">
+        <div class="jeu-entete">
+          <div>
+            <h2 id="titre-demineur">Démineur</h2>
+            <p class="jeu-instructions">Révélez toutes les cases sûres sans déclencher les 10 mines (clic droit pour poser un drapeau).</p>
+          </div>
+          <p class="jeu-statut" data-demineur-statut data-joueur="1" aria-live="polite">
+            Mines restantes : 10
+          </p>
+        </div>
+
+        <div
+          class="demineur-grille"
+          data-demineur-grille
+          role="group"
+          aria-label="Grille du Démineur, 9 par 9"
+        ></div>
+
+        <div class="jeu-actions">
+          <button class="jeu-option-btn" type="button" data-demineur-drapeau aria-pressed="false">
+            Mode drapeau : Désactivé
+          </button>
+          <button class="jeu-rejouer" type="button" data-demineur-rejouer>Rejouer</button>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="jeu-panneau"
+      data-jeu-panel="snake"
+      aria-labelledby="titre-snake"
+      hidden
+    >
+      <div class="jeu-carte">
+        <div class="jeu-entete">
+          <div>
+            <h2 id="titre-snake">Snake</h2>
+            <p class="jeu-instructions">Dirigez le serpent avec les flèches ou ZQSD / WASD sans toucher les murs ni votre queue.</p>
+          </div>
+          <p class="jeu-statut" data-snake-statut data-joueur="1" aria-live="polite">
+            Score : 0 · Record : 0
+          </p>
+        </div>
+
+        <div class="snake-zone">
+          <canvas
+            class="snake-canvas"
+            data-snake-canvas
+            width="320"
+            height="320"
+            aria-label="Plateau du jeu Snake"
+          ></canvas>
+
+          <div class="snake-controles" aria-label="Contrôles directionnels">
+            <button type="button" class="snake-dir snake-dir--haut" data-snake-dir="up" aria-label="Haut">▲</button>
+            <button type="button" class="snake-dir snake-dir--gauche" data-snake-dir="left" aria-label="Gauche">◀</button>
+            <button type="button" class="snake-dir snake-dir--bas" data-snake-dir="down" aria-label="Bas">▼</button>
+            <button type="button" class="snake-dir snake-dir--droite" data-snake-dir="right" aria-label="Droite">▶</button>
+          </div>
+        </div>
+
+        <div class="jeu-actions">
+          <span class="jeu-legende" data-snake-legende>Appuyez sur une flèche ou Démarrer pour jouer.</span>
+          <div class="jeu-actions-groupe">
+            <button class="jeu-option-btn" type="button" data-snake-pause>Pause</button>
+            <button class="jeu-rejouer" type="button" data-snake-rejouer>Rejouer</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="jeu-panneau"
+      data-jeu-panel="motus"
+      aria-labelledby="titre-motus"
+      hidden
+    >
+      <div class="jeu-carte">
+        <div class="jeu-entete">
+          <div>
+            <h2 id="titre-motus">Motus Tech</h2>
+            <p class="jeu-instructions">Devinez le mot informatique de 5 lettres en 6 essais (clavier physique ou boutons ci-dessous).</p>
+          </div>
+          <p class="jeu-statut" data-motus-statut data-joueur="1" aria-live="polite">
+            Essai 1 / 6
+          </p>
+        </div>
+
+        <div
+          class="motus-grille"
+          data-motus-grille
+          role="group"
+          aria-label="Grille Motus Tech, 6 essais de 5 lettres"
+        ></div>
+
+        <div class="motus-clavier" data-motus-clavier role="group" aria-label="Clavier Motus Tech"></div>
+
+        <div class="jeu-actions">
+          <span class="jeu-legende">Vert : bien placé · Jaune : mal placé · Gris : absent</span>
+          <button class="jeu-rejouer" type="button" data-motus-rejouer>Nouveau mot</button>
         </div>
       </div>
     </section>
@@ -132,9 +266,10 @@
 
   <footer class="pied">
     <span>© <span data-annee></span> Julien</span>
+    <a href="https://github.com/JulienLmbrs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
   </footer>
 
-  <script src="js/script.js"></script>
-  <script src="js/jeux.js"></script>
+  <script src="js/script.js?v=2"></script>
+  <script src="js/jeux.js?v=2"></script>
 </body>
 </html>

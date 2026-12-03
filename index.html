@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Julien | Développement informatique</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <script>if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";</script>
 </head>
 <body>
   <header class="entete">
@@ -16,6 +18,7 @@
       <a href="portfolio.html">Portfolio</a>
       <!-- <a href="page.html">Expérience</a> -->
       <a href="jeux.html">Jeux</a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Passer en mode jour" title="Passer en mode jour" aria-pressed="false">☀</button>
     </nav>
   </header>
   <main>
@@ -86,7 +89,8 @@
   </main>
   <footer class="pied">
     <span>© <span data-annee></span> Julien</span>
+    <a href="https://github.com/JulienLmbrs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
   </footer>
-  <script src="js/script.js"></script>
+  <script src="js/script.js?v=3"></script>
 </body>
 </html>

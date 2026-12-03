@@ -7,10 +7,43 @@
   --encre-douce: #a0ada7;
   --accent: #a3e635;
   --accent-fonce: #84cc16;
+  --accent-encre: #10150b;
   --cyan: #80d9cb;
   --trait: rgba(215, 231, 220, 0.12);
+  --grille-fond: rgba(215, 231, 220, 0.025);
+  --halo: rgba(128, 217, 203, 0.08);
+  --p2-couleur: #ffffff;
+  --p2-fond: rgba(255, 255, 255, 0.08);
+  --p2-bordure: rgba(255, 255, 255, 0.75);
+  --present-bg: #eab308;
+  --present-encre: #181404;
+  --absent-bg: #2a322e;
+  --danger: #f87171;
   --police: "Avenir Next", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --police-code: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --fond: #f4f6f2;
+  --surface: #ffffff;
+  --surface-claire: #e7ede2;
+  --encre: #151c18;
+  --encre-douce: #4c5b53;
+  --accent: #4d7c0f;
+  --accent-fonce: #3f6212;
+  --accent-encre: #ffffff;
+  --cyan: #0f766e;
+  --trait: rgba(21, 28, 24, 0.14);
+  --grille-fond: rgba(21, 28, 24, 0.04);
+  --halo: rgba(15, 118, 110, 0.07);
+  --p2-couleur: #1e293b;
+  --p2-fond: rgba(30, 41, 59, 0.1);
+  --p2-bordure: rgba(30, 41, 59, 0.7);
+  --present-bg: #d97706;
+  --present-encre: #ffffff;
+  --absent-bg: #cbd5cf;
+  --danger: #dc2626;
 }
 
 * {
@@ -30,9 +63,9 @@ body {
   overflow-x: hidden;
   background-color: var(--fond);
   background-image:
-    radial-gradient(ellipse at 82% 24%, rgba(128, 217, 203, 0.08), transparent 34rem),
-    linear-gradient(rgba(215, 231, 220, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(215, 231, 220, 0.025) 1px, transparent 1px);
+    radial-gradient(ellipse at 82% 24%, var(--halo), transparent 34rem),
+    linear-gradient(var(--grille-fond) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grille-fond) 1px, transparent 1px);
   background-size: auto, 40px 40px, 40px 40px;
   color: var(--encre);
   font-family: var(--police);
@@ -95,8 +128,34 @@ main,
 
 .entete nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem;
+}
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.35rem;
+  min-height: 2.35rem;
+  margin-left: 0.35rem;
+  padding: 0;
+  border: 1px solid var(--trait);
+  border-radius: 0.55rem;
+  background: var(--surface);
+  color: var(--encre-douce);
+  cursor: pointer;
+  font-size: 1.05rem;
+  line-height: 1;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--encre);
 }
 
 .entete nav a {
@@ -173,9 +232,10 @@ h1 {
   align-items: center;
   justify-content: center;
   padding: 0.7rem 1.1rem;
+  border: 1px solid transparent;
   border-radius: 0.55rem;
   background: var(--accent);
-  color: black;
+  color: var(--accent-encre);
   font-size: 0.9rem;
   font-weight: 700;
   text-decoration: none;
@@ -247,6 +307,24 @@ h1 {
   content: "";
   filter: blur(3rem);
   pointer-events: none;
+}
+
+:root[data-theme="light"] .carte-code {
+  background: #161b19;
+  border-color: rgba(21, 28, 24, 0.22);
+}
+
+:root[data-theme="light"] .carte-code .nom-fichier {
+  color: #a0ada7;
+}
+
+:root[data-theme="light"] .carte-code .nom-fichier span,
+:root[data-theme="light"] .carte-code .code-cle {
+  color: #80d9cb;
+}
+
+:root[data-theme="light"] .carte-code .code-valeur {
+  color: #a3e635;
 }
 
 .barre-code {
@@ -479,8 +557,57 @@ main > p:not(.intro) {
 
 .jeux-selecteur button[aria-pressed="true"] {
   background: var(--accent);
-  color: #10150b;
+  color: var(--accent-encre);
   font-weight: 700;
+}
+
+.jeu-entete-droite {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.45rem;
+}
+
+.jeu-controles-mode {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.45rem;
+}
+
+.jeu-mode {
+  display: inline-flex;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  border: 1px solid var(--trait);
+  border-radius: 0.55rem;
+  background: var(--fond);
+}
+
+.jeu-mode[hidden] {
+  display: none;
+}
+
+.jeu-mode button {
+  padding: 0.32rem 0.7rem;
+  border: 0;
+  border-radius: 0.38rem;
+  background: transparent;
+  color: var(--encre-douce);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+}
+
+.jeu-mode button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-encre);
+  font-weight: 700;
+}
+
+.jeu-niveau button[aria-pressed="true"] {
+  background: var(--surface-claire);
+  color: var(--accent);
 }
 
 .jeu-panneau[hidden] {
@@ -522,7 +649,7 @@ main > p:not(.intro) {
 }
 
 .jeu-statut[data-joueur="2"] {
-  color: #fff;
+  color: var(--p2-couleur);
 }
 
 .jeu-statut[data-joueur="termine"] {
@@ -567,7 +694,7 @@ main > p:not(.intro) {
 }
 
 .morpion-case--o {
-  color: #fff;
+  color: var(--p2-couleur);
 }
 
 .morpion-case--gagnante {
@@ -585,6 +712,31 @@ main > p:not(.intro) {
 .jeu-legende {
   color: var(--encre-douce);
   font-size: 0.82rem;
+}
+
+.jeu-actions-groupe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.jeu-option-btn {
+  min-height: 2.7rem;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid var(--trait);
+  border-radius: 0.5rem;
+  background: var(--fond);
+  color: var(--encre-douce);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.jeu-option-btn:hover,
+.jeu-option-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .jeu-rejouer {
@@ -613,7 +765,7 @@ main > p:not(.intro) {
   padding: clamp(0.45rem, 2vw, 0.8rem);
   border: 1px solid var(--trait);
   border-radius: 0.9rem;
-  background: #202723;
+  background: var(--surface-claire);
 }
 
 .puissance-colonne {
@@ -656,8 +808,8 @@ main > p:not(.intro) {
 }
 
 .pion--joueur-2 {
-  background: #fff;
-  box-shadow: 0 0 0.5rem rgba(255, 255, 255, 0.2);
+  background: var(--p2-couleur);
+  box-shadow: 0 0 0.5rem var(--p2-fond);
 }
 
 .pion--gagnant {
@@ -716,13 +868,195 @@ main > p:not(.intro) {
 }
 
 .memory-carte--trouvee-2 {
-  border-color: rgba(255, 255, 255, 0.75);
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
+  border-color: var(--p2-bordure);
+  background: var(--p2-fond);
+  color: var(--p2-couleur);
 }
 
 .memory-carte:disabled {
   cursor: default;
+}
+
+/* Démineur */
+.demineur-grille {
+  display: grid;
+  width: min(100%, 24rem);
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin: 1.5rem auto;
+}
+
+.demineur-case {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--trait);
+  border-radius: 0.4rem;
+  background: var(--surface-claire);
+  color: var(--encre);
+  cursor: pointer;
+  font-family: var(--police-code);
+  font-size: clamp(0.85rem, 2.5vw, 1.05rem);
+  font-weight: 700;
+}
+
+.demineur-case:not(:disabled):hover {
+  border-color: var(--accent);
+}
+
+.demineur-case--revelee {
+  background: var(--fond);
+  cursor: default;
+}
+
+.demineur-case--drapeau {
+  color: var(--accent);
+}
+
+.demineur-case--mine {
+  border-color: var(--danger);
+  background: rgba(248, 113, 113, 0.16);
+  color: var(--danger);
+}
+
+.demineur-case[data-voisins="1"] { color: var(--cyan); }
+.demineur-case[data-voisins="2"] { color: var(--accent); }
+.demineur-case[data-voisins="3"] { color: #f59e0b; }
+.demineur-case[data-voisins="4"] { color: #a78bfa; }
+.demineur-case[data-voisins="5"] { color: var(--danger); }
+.demineur-case[data-voisins="6"] { color: #2dd4bf; }
+.demineur-case[data-voisins="7"] { color: var(--encre); }
+.demineur-case[data-voisins="8"] { color: var(--encre-douce); }
+
+/* Snake */
+.snake-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem auto;
+}
+
+.snake-canvas {
+  width: min(100%, 20rem);
+  height: auto;
+  aspect-ratio: 1;
+  border: 1px solid var(--trait);
+  border-radius: 0.75rem;
+  background: var(--fond);
+}
+
+.snake-controles {
+  display: grid;
+  grid-template-columns: repeat(3, 2.8rem);
+  grid-template-rows: repeat(2, 2.5rem);
+  gap: 0.35rem;
+}
+
+.snake-dir {
+  border: 1px solid var(--trait);
+  border-radius: 0.5rem;
+  background: var(--fond);
+  color: var(--encre);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.snake-dir:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.snake-dir--haut { grid-column: 2; grid-row: 1; }
+.snake-dir--gauche { grid-column: 1; grid-row: 2; }
+.snake-dir--bas { grid-column: 2; grid-row: 2; }
+.snake-dir--droite { grid-column: 3; grid-row: 2; }
+
+/* Motus Tech */
+.motus-grille {
+  display: grid;
+  width: min(100%, 19rem);
+  gap: 0.4rem;
+  margin: 1.35rem auto;
+}
+
+.motus-rangee {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.motus-tuile {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--trait);
+  border-radius: 0.5rem;
+  background: var(--fond);
+  color: var(--encre);
+  font-family: var(--police-code);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.motus-tuile--remplie {
+  border-color: var(--encre-douce);
+}
+
+.motus-clavier {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 28rem;
+  margin: 0 auto 1.35rem;
+}
+
+.motus-clavier-rangee {
+  display: flex;
+  justify-content: center;
+  gap: 0.28rem;
+}
+
+.motus-touche {
+  flex: 1;
+  min-width: 1.65rem;
+  height: 2.55rem;
+  padding: 0 0.25rem;
+  border: 1px solid var(--trait);
+  border-radius: 0.42rem;
+  background: var(--surface-claire);
+  color: var(--encre);
+  cursor: pointer;
+  font-family: var(--police-code);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.motus-touche--large {
+  flex: 1.6;
+  font-size: 0.7rem;
+}
+
+.motus-touche:hover {
+  border-color: var(--accent);
+}
+
+.motus-etat--correct {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-encre);
+}
+
+.motus-etat--present {
+  border-color: var(--present-bg);
+  background: var(--present-bg);
+  color: var(--present-encre);
+}
+
+.motus-etat--absent {
+  border-color: transparent;
+  background: var(--absent-bg);
+  color: var(--encre-douce);
 }
 
 @keyframes chute-pion {
@@ -774,6 +1108,14 @@ main > p:not(.intro) {
 
   .carte-code {
     max-width: 34rem;
+  }
+
+  .jeu-entete-droite {
+    align-items: flex-start;
+  }
+
+  .jeu-controles-mode {
+    justify-content: flex-start;
   }
 }
 

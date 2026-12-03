@@ -352,40 +352,92 @@ main > p:not(.intro) {
   color: var(--encre-douce);
 }
 
-.projets {
-  margin: 2rem 0 0;
-  padding: 0;
-  border-top: 1px solid var(--trait);
-  list-style: none;
+.table-conteneur {
+  margin-top: 2rem;
+  overflow-x: auto;
+  border: 1px solid var(--trait);
+  border-radius: 0.9rem;
+  background: var(--surface);
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.18);
 }
 
-.projets li {
-  display: grid;
-  grid-template-columns: 5rem minmax(0, 1fr);
-  gap: 0 1.5rem;
-  padding: 1.5rem 0;
+.portfolio-table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.94rem;
+}
+
+.portfolio-table thead th {
+  padding: 0.95rem 1.2rem;
   border-bottom: 1px solid var(--trait);
-}
-
-.projets h3 {
-  margin: 0;
-  font-size: 1.15rem;
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--encre-douce);
+  font-family: var(--police-code);
+  font-size: 0.75rem;
   font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
-.projets p {
-  grid-column: 2;
-  max-width: 38rem;
-  margin: 0.35rem 0 0;
+.portfolio-table tbody td {
+  padding: 1.05rem 1.2rem;
+  border-bottom: 1px solid var(--trait);
+  vertical-align: top;
+}
+
+.portfolio-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.portfolio-table tbody tr {
+  transition: background-color 140ms ease;
+}
+
+.portfolio-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.portfolio-table .col-annee {
+  width: 5.5rem;
+  color: var(--accent);
+  font-family: var(--police-code);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.portfolio-table .col-projet {
+  font-weight: 600;
+  color: var(--encre);
+  white-space: nowrap;
+}
+
+.portfolio-table .col-description {
   color: var(--encre-douce);
 }
 
-.projets .annee {
-  grid-row: 1 / span 2;
-  padding-top: 0.25rem;
-  color: var(--accent);
+.portfolio-table .col-lien {
+  white-space: nowrap;
   font-family: var(--police-code);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
+}
+
+.tag-tech {
+  display: inline-block;
+  padding: 0.22rem 0.6rem;
+  border: 1px solid var(--trait);
+  border-radius: 99px;
+  background: rgba(128, 217, 203, 0.07);
+  color: var(--cyan);
+  font-family: var(--police-code);
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+
+.texte-discret {
+  color: var(--encre-douce);
 }
 
 .pied {
@@ -405,6 +457,7 @@ main > p:not(.intro) {
 
 .jeux-selecteur {
   display: inline-flex;
+  flex-wrap: wrap;
   gap: 0.35rem;
   margin: 1.5rem 0;
   padding: 0.3rem;
@@ -617,6 +670,61 @@ main > p:not(.intro) {
   animation: chute-pion 420ms cubic-bezier(0.2, 0.75, 0.35, 1);
 }
 
+.memory-grille {
+  display: grid;
+  width: min(100%, 24rem);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 1.5rem auto;
+}
+
+.memory-carte {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--trait);
+  border-radius: 0.7rem;
+  background: var(--fond);
+  color: var(--encre-douce);
+  cursor: pointer;
+  font-family: var(--police-code);
+  font-size: clamp(1.15rem, 3.8vw, 1.5rem);
+  font-weight: 700;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
+}
+
+.memory-carte:not(:disabled):hover {
+  transform: translateY(-2px);
+  border-color: rgba(163, 230, 53, 0.55);
+  background: rgba(163, 230, 53, 0.05);
+}
+
+.memory-carte--retournee {
+  border-color: rgba(128, 217, 203, 0.55);
+  background: var(--surface-claire);
+  color: var(--cyan);
+}
+
+.memory-carte--trouvee-1 {
+  border-color: var(--accent);
+  background: rgba(163, 230, 53, 0.12);
+  color: var(--accent);
+}
+
+.memory-carte--trouvee-2 {
+  border-color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.memory-carte:disabled {
+  cursor: default;
+}
+
 @keyframes chute-pion {
   from {
     transform: translateY(-600%);
@@ -677,11 +785,6 @@ main > p:not(.intro) {
   .entete nav a {
     padding-inline: 0.55rem;
     font-size: 0.82rem;
-  }
-
-  .projets li {
-    grid-template-columns: 3.5rem minmax(0, 1fr);
-    gap: 0 0.85rem;
   }
 
   .pied {

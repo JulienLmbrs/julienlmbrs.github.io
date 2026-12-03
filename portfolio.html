@@ -14,30 +14,59 @@
     <nav aria-label="Navigation principale">
       <a href="index.html">Accueil</a>
       <a href="portfolio.html" aria-current="page">Portfolio</a>
-      <a href="page.html">Expérience</a>
+      <!-- <a href="page.html">Expérience</a> -->
       <a href="jeux.html">Jeux</a>
     </nav>
   </header>
   <main>
     <h1>Portfolio</h1>
-    <p class="intro">Une sélection de mes projets.</p>
-    <ul class="projets">
-      <li>
-        <span class="annee">2025</span>
-        <h3>abc</h3>
-        <p>Une phrase blablabla</p>
-      </li>
-      <li>
-        <span class="annee">2025</span>
-        <h3>Autre projet</h3>
-        <p>reblalblalba</p>
-      </li>
-      <li>
-        <span class="annee">2026</span>
-        <h3>Projet transversal</h3>
-        <p>bla éléctronique bla bla</p>
-      </li>
-    </ul>
+    <p class="intro">Une sélection de mes projets, classés dans un tableau facile à mettre à jour.</p>
+
+    <div class="table-conteneur">
+      <table class="portfolio-table">
+        <thead>
+          <tr>
+            <th scope="col">Année</th>
+            <th scope="col">Projet</th>
+            <th scope="col">Domaine / Tech</th>
+            <th scope="col">Description</th>
+            <th scope="col">Lien</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Modèle de ligne à dupliquer pour ajouter un projet :
+          <tr>
+            <td class="col-annee">2026</td>
+            <td class="col-projet">Nom du projet</td>
+            <td><span class="tag-tech">HTML / JS</span></td>
+            <td class="col-description">Courte description du projet.</td>
+            <td class="col-lien"><a href="https://github.com/..." target="_blank" rel="noopener noreferrer">GitHub ↗</a></td>
+          </tr>
+          -->
+          <tr>
+            <td class="col-annee">2025</td>
+            <td class="col-projet">abc</td>
+            <td><span class="tag-tech">À compléter</span></td>
+            <td class="col-description">Une phrase blablabla</td>
+            <td class="col-lien"><span class="texte-discret">—</span></td>
+          </tr>
+          <tr>
+            <td class="col-annee">2025</td>
+            <td class="col-projet">Autre projet</td>
+            <td><span class="tag-tech">À compléter</span></td>
+            <td class="col-description">reblalblalba</td>
+            <td class="col-lien"><span class="texte-discret">—</span></td>
+          </tr>
+          <tr>
+            <td class="col-annee">2026</td>
+            <td class="col-projet">Projet transversal</td>
+            <td><span class="tag-tech">Électronique</span></td>
+            <td class="col-description">bla éléctronique bla bla</td>
+            <td class="col-lien"><span class="texte-discret">—</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </main>
   <footer class="pied">
     <span>© <span data-annee></span> Julien</span>

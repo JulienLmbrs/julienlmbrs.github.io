@@ -293,6 +293,162 @@ document
   .querySelector("[data-puissance-rejouer]")
   .addEventListener("click", rejouerPuissance);
 
+const symbolesMemory = ["{}", "</>", "[]", "=>", "&&", "//", "01", "λ"];
+const grilleMemory = document.querySelector("[data-memory-grille]");
+const statutMemory = document.querySelector("[data-memory-statut]");
+const scoreMemory = document.querySelector("[data-memory-score]");
+let cartesMemory = [];
+let cartesRetournees = [];
+let scoresMemory = [0, 0];
+let joueurMemory = 1;
+let verrouMemory = false;
+let partieMemoryTerminee = false;
+let timerMemory = null;
+
+function melangerTableau(elements) {
+  const copie = elements.slice();
+
+  for (let i = copie.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copie[i], copie[j]] = [copie[j], copie[i]];
+  }
+
+  return copie;
+}
+
+function afficherStatutMemory(message, joueur) {
+  statutMemory.textContent = message;
+  statutMemory.dataset.joueur = joueur ? String(joueur) : "termine";
+  scoreMemory.textContent = `Joueur 1 (vert) : ${scoresMemory[0]} · Joueur 2 (blanc) : ${scoresMemory[1]}`;
+}
+
+function creerGrilleMemory() {
+  grilleMemory.innerHTML = "";
+  cartesMemory.forEach(function (carte, index) {
+    const boutonCarte = document.createElement("button");
+    boutonCarte.className = "memory-carte";
+    boutonCarte.type = "button";
+    boutonCarte.dataset.memoryIndex = String(index);
+    boutonCarte.setAttribute("aria-pressed", "false");
+    boutonCarte.setAttribute("aria-label", `Carte ${index + 1}, face cachée`);
+    boutonCarte.textContent = "?";
+    grilleMemory.append(boutonCarte);
+  });
+}
+
+function rejouerMemory() {
+  if (timerMemory !== null) {
+    clearTimeout(timerMemory);
+    timerMemory = null;
+  }
+
+  cartesMemory = melangerTableau(symbolesMemory.concat(symbolesMemory)).map(
+    function (symbole) {
+      return { symbole: symbole, proprietaire: 0 };
+    }
+  );
+  cartesRetournees = [];
+  scoresMemory = [0, 0];
+  joueurMemory = 1;
+  verrouMemory = false;
+  partieMemoryTerminee = false;
+
+  creerGrilleMemory();
+  afficherStatutMemory("Tour du joueur 1 — J1 : 0 · J2 : 0", 1);
+}
+
+grilleMemory.addEventListener("click", function (evenement) {
+  const boutonCarte = evenement.target.closest("[data-memory-index]");
+
+  if (!boutonCarte || verrouMemory || partieMemoryTerminee) {
+    return;
+  }
+
+  const index = Number(boutonCarte.dataset.memoryIndex);
+  const carte = cartesMemory[index];
+
+  if (carte.proprietaire !== 0 || cartesRetournees.includes(index)) {
+    return;
+  }
+
+  cartesRetournees.push(index);
+  boutonCarte.classList.add("memory-carte--retournee");
+  boutonCarte.textContent = carte.symbole;
+  boutonCarte.setAttribute("aria-pressed", "true");
+  boutonCarte.setAttribute("aria-label", `Carte ${index + 1}, symbole ${carte.symbole}`);
+
+  if (cartesRetournees.length < 2) {
+    return;
+  }
+
+  const [premierIndex, secondIndex] = cartesRetournees;
+  const premiereCarte = cartesMemory[premierIndex];
+  const secondeCarte = cartesMemory[secondIndex];
+
+  if (premiereCarte.symbole === secondeCarte.symbole) {
+    premiereCarte.proprietaire = joueurMemory;
+    secondeCarte.proprietaire = joueurMemory;
+    scoresMemory[joueurMemory - 1] += 1;
+
+    [premierIndex, secondIndex].forEach(function (carteIndex) {
+      const element = grilleMemory.querySelector(`[data-memory-index="${carteIndex}"]`);
+      element.classList.add(`memory-carte--trouvee-${joueurMemory}`);
+      element.disabled = true;
+      element.setAttribute(
+        "aria-label",
+        `Carte ${carteIndex + 1}, symbole ${cartesMemory[carteIndex].symbole}, trouvée par le joueur ${joueurMemory}`
+      );
+    });
+
+    cartesRetournees = [];
+
+    if (scoresMemory[0] + scoresMemory[1] === symbolesMemory.length) {
+      partieMemoryTerminee = true;
+      if (scoresMemory[0] === scoresMemory[1]) {
+        afficherStatutMemory(`Égalité (${scoresMemory[0]} à ${scoresMemory[1]}) !`, 0);
+      } else {
+        const gagnant = scoresMemory[0] > scoresMemory[1] ? 1 : 2;
+        afficherStatutMemory(
+          `Le joueur ${gagnant} remporte la partie (${scoresMemory[0]} à ${scoresMemory[1]}) !`,
+          0
+        );
+      }
+      return;
+    }
+
+    afficherStatutMemory(
+      `Paire trouvée ! Joueur ${joueurMemory} rejoue — J1 : ${scoresMemory[0]} · J2 : ${scoresMemory[1]}`,
+      joueurMemory
+    );
+    return;
+  }
+
+  verrouMemory = true;
+  timerMemory = setTimeout(function () {
+    [premierIndex, secondIndex].forEach(function (carteIndex) {
+      const element = grilleMemory.querySelector(`[data-memory-index="${carteIndex}"]`);
+      element.classList.remove("memory-carte--retournee");
+      element.textContent = "?";
+      element.setAttribute("aria-pressed", "false");
+      element.setAttribute("aria-label", `Carte ${carteIndex + 1}, face cachée`);
+    });
+
+    cartesRetournees = [];
+    joueurMemory = joueurMemory === 1 ? 2 : 1;
+    verrouMemory = false;
+    timerMemory = null;
+    afficherStatutMemory(
+      `Tour du joueur ${joueurMemory} — J1 : ${scoresMemory[0]} · J2 : ${scoresMemory[1]}`,
+      joueurMemory
+    );
+  }, 750);
+});
+
+document
+  .querySelector("[data-memory-rejouer]")
+  .addEventListener("click", rejouerMemory);
+
 creerGrillePuissance();
 rejouerMorpion();
 rejouerPuissance();
+rejouerMemory();

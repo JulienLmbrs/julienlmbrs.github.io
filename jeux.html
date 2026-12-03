@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Jouez au Morpion et au Puissance 4 à deux, en local.">
+  <meta name="description" content="Jouez au Morpion, au Puissance 4 et au Memory à deux, en local.">
   <title>Julien | Mini-jeux</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -14,8 +14,8 @@
     </a>
     <nav aria-label="Navigation principale">
       <a href="index.html">Accueil</a>
-            <a href="portfolio.html">Portfolio</a>
-      <a href="page.html">Expérience</a>
+      <a href="portfolio.html">Portfolio</a>
+      <!-- <a href="page.html">Expérience</a> -->
       <a href="jeux.html" aria-current="page">Jeux</a>
     </nav>
   </header>
@@ -23,12 +23,13 @@
   <main>
     <h1>Jeux en local</h1>
     <p class="intro jeux-intro">
-      Deux classiques à partager sur le même écran : choisissez votre jeu et jouez à tour de rôle.
+      Trois classiques à partager sur le même écran : choisissez votre jeu et jouez à tour de rôle.
     </p>
 
     <div class="jeux-selecteur" role="group" aria-label="Choisir un jeu">
       <button type="button" data-jeu-select="morpion" aria-pressed="true">Morpion</button>
       <button type="button" data-jeu-select="puissance4" aria-pressed="false">Puissance 4</button>
+      <button type="button" data-jeu-select="memory" aria-pressed="false">Memory</button>
     </div>
 
     <section
@@ -93,6 +94,37 @@
         <div class="jeu-actions">
           <span class="jeu-legende">Joueur 1 : vert · Joueur 2 : blanc</span>
           <button class="jeu-rejouer" type="button" data-puissance-rejouer>Rejouer</button>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="jeu-panneau"
+      data-jeu-panel="memory"
+      aria-labelledby="titre-memory"
+      hidden
+    >
+      <div class="jeu-carte">
+        <div class="jeu-entete">
+          <div>
+            <h2 id="titre-memory">Memory</h2>
+            <p class="jeu-instructions">Retournez deux cartes identiques pour marquer un point et rejouer.</p>
+          </div>
+          <p class="jeu-statut" data-memory-statut data-joueur="1" aria-live="polite">
+            Tour du joueur 1 — J1 : 0 · J2 : 0
+          </p>
+        </div>
+
+        <div
+          class="memory-grille"
+          data-memory-grille
+          role="group"
+          aria-label="Grille de Memory, 16 cartes"
+        ></div>
+
+        <div class="jeu-actions">
+          <span class="jeu-legende" data-memory-score>Joueur 1 (vert) : 0 · Joueur 2 (blanc) : 0</span>
+          <button class="jeu-rejouer" type="button" data-memory-rejouer>Rejouer</button>
         </div>
       </div>
     </section>
